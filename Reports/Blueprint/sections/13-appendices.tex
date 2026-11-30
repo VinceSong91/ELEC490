@@ -4,35 +4,40 @@
 
 This appendix provides the complete ASCC requirements hierarchy, subsystem specifications, and verification traceability. Requirements are organized from stakeholder needs (SN) to system-level requirements (SYS) and subsystem requirements. Each requirement is assigned a priority and linked to a planned verification test.
 
+\Needspace{10\baselineskip}
 \CourseSubsection{Stakeholder Needs and System Requirements}
 
-\begin{table}[H]
-\centering
-\caption{Stakeholder needs and associated system requirements.}
-\label{tab:app-stakeholder}
-\footnotesize
-\begin{tabular}{p{0.12\linewidth} p{0.48\linewidth} p{0.25\linewidth}}
+{\footnotesize\setstretch{1}
+\begin{longtable}{p{0.12\linewidth} p{0.48\linewidth} p{0.25\linewidth}}
+\caption{Stakeholder needs and associated system requirements.}\label{tab:app-stakeholder}\\
 \hline
 \textbf{ID} & \textbf{Stakeholder Need} & \textbf{System Requirements} \\
 \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Stakeholder Need} & \textbf{System Requirements} \\
+\hline
+\endhead
 SN-01 & Transport golf equipment without manually pushing the cart. & SYS-01 \\
 SN-02 & Prevent collisions and unintended movement. & SYS-02\\
 SN-03 & Identify clubs and notify users of missing equipment. & SYS-04 \\
 SN-04 & Access course information and distances. & SYS-05 \\
 SN-05 & Maintain reliable operation within project constraints. & SYS-06 \\
 \hline
-\end{tabular}
-\end{table}
+\end{longtable}}
 
-\begin{table}[H]
-\centering
-\caption{System-level requirements and classifications.}
-\label{tab:app-system}
-\footnotesize
-\begin{tabular}{p{0.12\linewidth} p{0.58\linewidth} p{0.17\linewidth}}
+\Needspace{10\baselineskip}
+{\footnotesize\setstretch{1}
+\begin{longtable}{p{0.12\linewidth} p{0.58\linewidth} p{0.17\linewidth}}
+\caption{System-level requirements and classifications.}\label{tab:app-system}\\
 \hline
 \textbf{ID} & \textbf{System Requirement} & \textbf{Priority} \\
 \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{System Requirement} & \textbf{Priority} \\
+\hline
+\endhead
 SYS-01 & The ASCC shall autonomously follow a golfer carrying the designated tracking controller. & Major \\
 SYS-02 & The ASCC shall prevent forward movement into detected obstacles within its stopping zone. & Critical \\
 SYS-03 & The ASCC shall provide an emergency-stop function that overrides autonomous movement commands. & Critical \\
@@ -40,20 +45,22 @@ SYS-04 & The ASCC shall monitor the presence of individually tagged golf clubs. 
 SYS-05 & The ASCC shall provide available golf course information through a user interface. & Minor \\
 SYS-06 & The ASCC shall support battery-powered operation during controlled testing. & Major \\
 \hline
-\end{tabular}
-\end{table}
+\end{longtable}}
 
+\Needspace{10\baselineskip}
 \CourseSubsection{Functional Subsystem Requirements}
 
-\begin{table}[H]
-\centering
-\caption{Detailed functional subsystem requirements.}
-\label{tab:app-functional}
-\footnotesize
-\begin{tabular}{p{0.12\linewidth} p{0.60\linewidth} p{0.15\linewidth}}
+{\footnotesize\setstretch{1}
+\begin{longtable}{p{0.12\linewidth} p{0.60\linewidth} p{0.15\linewidth}}
+\caption{Detailed functional subsystem requirements.}\label{tab:app-functional}\\
 \hline
 \textbf{ID} & \textbf{Requirement} & \textbf{Parent} \\
 \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Requirement} & \textbf{Parent} \\
+\hline
+\endhead
 FL-01 & The following subsystem shall calculate the required movement direction from valid tracking-controller information. & SYS-01 \\
 FL-02 & The following subsystem shall update its movement command when the golfer changes position relative to the cart. & SYS-01 \\
 OB-01 & The obstacle subsystem shall measure distances to objects in the forward detection region. & SYS-02 \\
@@ -65,45 +72,49 @@ CT-02 & The club-tracking subsystem shall generate a missing-club alert when a r
 CD-01 & The course-data subsystem shall display available hole information for the selected course. & SYS-05 \\
 CD-02 & The course-data subsystem shall display an estimated distance to a selected course target when valid location data is available. & SYS-05 \\
 \hline
-\end{tabular}
-\end{table}
+\end{longtable}}
 
+\Needspace{10\baselineskip}
 \CourseSubsection{Performance and Operational Requirements}
 
-\begin{table}[H]
-\centering
-\caption{Detailed performance and operational requirements.}
-\label{tab:app-performance}
-\footnotesize
-\begin{tabular}{p{0.12\linewidth} p{0.60\linewidth} p{0.15\linewidth}}
+{\footnotesize\setstretch{1}
+\begin{longtable}{p{0.12\linewidth} p{0.60\linewidth} p{0.15\linewidth}}
+\caption{Detailed performance and operational requirements.}\label{tab:app-performance}\\
 \hline
 \textbf{ID} & \textbf{Requirement} & \textbf{Parent} \\
 \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Requirement} & \textbf{Parent} \\
+\hline
+\endhead
 FL-03 & The ASCC shall maintain a following distance between 1 and 3 m during controlled walking trials. & SYS-01 \\
 MC-03 & The ASCC shall achieve a forward speed of at least 1.4 m/s on level terrain under the specified test load. & SYS-01 \\
 OB-03 & The obstacle subsystem shall detect the designated test obstacle at a distance of at least 1 m. & SYS-02 \\
 CT-03 & The RFID subsystem shall correctly identify at least 90\% of registered clubs during repeated detection trials. & SYS-04 \\
-PW-01 & The power subsystem shall support at least 1 hourof continuous operation under representative test conditions. & SYS-06 \\
+PW-01 & The power subsystem shall support at least 1 hour of continuous operation under representative test conditions. & SYS-06 \\
 MC-06 & The ASCC shall decelerate at no less than 2 m/s$^2$ on level grass under the specified test load. & SYS-02 \\
 CD-03 & The course-data subsystem shall display the distance to the green within 5 m of a surveyed reference distance. & SYS-05 \\
 \hline
-\end{tabular}
-\end{table}
+\end{longtable}}
 
 FL-03 sits well above the \acs{UWB} errors measured on following robots~\cite{bae2022uwb,zhang2024stroller}. MC-03 matches the top of the mean adult walking speeds of 0.94 to 1.43\,m/s~\cite{bohannon2011walking}. MC-08 is the highest speed at which a 0.3\,s reaction and the 2\,m/s$^2$ braking of MC-06 stop the cart within the 1\,m of FL-03 and OB-03 (Eq.~\eqref{eq:stopping}), and FL-04 limits travel without tracking to 0.75\,m at that speed. OB-03 is within the TF-Luna range, even at 10\% reflectivity~\cite{tflunads}. CT-03 allows for metal shafts weakening the tags~\cite{dobkin2005rfid}. CD-03 is wider than the receiver accuracy~\cite{neom8ds} and the error of commercial golf \acs{GPS} devices~\cite{hall2025golfGps}, and about half the 10-yard gap between consecutive irons, so it rarely changes the club a golfer picks. The upper 3\,m of FL-03 keeps the bag within two or three steps of the golfer. CT-01 to CT-03 assume a full bag of 14 clubs, the most the Rules of Golf allow. PW-01 is set by pace of play: a walking round takes about four hours, about 13 minutes per hole, so one hour covers the three-hole validation but not a full round.
 
 
+\Needspace{10\baselineskip}
 \CourseSubsection{Interface Requirements}
 
-\begin{table}[H]
-\centering
-\caption{Detailed interface requirements.}
-\label{tab:app-interface}
-\footnotesize
-\begin{tabular}{p{0.12\linewidth} p{0.60\linewidth} p{0.15\linewidth}}
+{\footnotesize\setstretch{1}
+\begin{longtable}{p{0.12\linewidth} p{0.60\linewidth} p{0.15\linewidth}}
+\caption{Detailed interface requirements.}\label{tab:app-interface}\\
 \hline
 \textbf{ID} & \textbf{Requirement} & \textbf{Parent} \\
 \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Requirement} & \textbf{Parent} \\
+\hline
+\endhead
 IR-01 & The following interface shall transmit tracking information to the main controller. & SYS-01 \\
 IR-02 & The obstacle sensors shall transmit distance measurements to the main controller. & SYS-02 \\
 IR-03 & The main controller shall transmit movement commands to the motor-control subsystem. & SYS-01 \\
@@ -111,20 +122,22 @@ IR-04 & The RFID interface shall transmit detected tag identifiers to the main c
 IR-05 & The user interface shall display club-status information generated by the club-tracking subsystem. & SYS-04 \\
 IR-06 & The power subsystem shall provide the required operating voltages to the computing and motor-control electronics. & SYS-06 \\
 \hline
-\end{tabular}
-\end{table}
+\end{longtable}}
 
+\Needspace{10\baselineskip}
 \CourseSubsection{Safety and Fault Requirements}
 
-\begin{table}[H]
-\centering
-\caption{Detailed safety and fault requirements.}
-\label{tab:app-safety}
-\footnotesize
-\begin{tabular}{p{0.12\linewidth} p{0.60\linewidth} p{0.15\linewidth}}
+{\footnotesize\setstretch{1}
+\begin{longtable}{p{0.12\linewidth} p{0.60\linewidth} p{0.15\linewidth}}
+\caption{Detailed safety and fault requirements.}\label{tab:app-safety}\\
 \hline
 \textbf{ID} & \textbf{Requirement} & \textbf{Parent} \\
 \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Requirement} & \textbf{Parent} \\
+\hline
+\endhead
 MC-04 & The ASCC shall not energize its drive motors while the emergency-stop control is engaged. & SYS-03 \\
 MC-05 & The ASCC shall not resume autonomous movement following an emergency stop until a manual reset is performed. & SYS-03 \\
 FL-04 & The ASCC shall not continue autonomous movement when the tracking signal has been unavailable for more than 0.5 s. & SYS-03 \\
@@ -137,24 +150,26 @@ MC-09 & The ASCC shall not be operated on slopes steeper than half its measured 
 PW-02 & The accessory circuit shall be fused below the ampacity of its wiring and above its measured peak current. & SYS-06 \\
 PW-03 & The electronics enclosure shall meet IP54. & SYS-06 \\
 \hline
-\end{tabular}
-\end{table}
+\end{longtable}}
 
 MC-04, MC-05, and MC-07 implement the emergency-stop function of ISO~13850~\cite{iso13850} and the stop categories of IEC~60204-1~\cite{iec60204-1}. FL-04, OB-04, and OB-05 address the motion hazards treated in ISO~13482. OB-06 follows from the swing reach in H-09.
 
 
+\Needspace{10\baselineskip}
 \CourseSubsection{Complete Requirements Traceability Matrix}
 
 
-\begin{table}[H]
-\centering
-\caption{Functional and performance requirements traceability.}
-\label{tab:app-trace-functional}
-\scriptsize
-\begin{tabular}{l l l l l l}
+{\scriptsize\setstretch{1}
+\begin{longtable}{l l l l l l}
+\caption{Functional and performance requirements traceability.}\label{tab:app-trace-functional}\\
 \hline
 \textbf{ID} & \textbf{Parent} & \textbf{Need} & \textbf{Priority} & \textbf{Prototype} & \textbf{Test} \\
 \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Parent} & \textbf{Need} & \textbf{Priority} & \textbf{Prototype} & \textbf{Test} \\
+\hline
+\endhead
 FL-01 & SYS-01 & SN-01 & Major & P-02 & VT-02 \\
 FL-02 & SYS-01 & SN-01 & Major & P-02 & VT-02 \\
 FL-03 & SYS-01 & SN-01 & Major & P-02 & VT-02 \\
@@ -184,18 +199,20 @@ PW-01 & SYS-06 & SN-05 & Major & P-06 & VT-09 \\
 PW-02 & SYS-06 & SN-05 & Major & P-06 & VT-14 \\
 PW-03 & SYS-06 & SN-05 & Major & P-06 & VT-14 \\
 \hline
-\end{tabular}
-\end{table}
+\end{longtable}}
 
-\begin{table}[H]
-\centering
-\caption{Interface requirements traceability.}
-\label{tab:app-trace-interface}
-\scriptsize
-\begin{tabular}{l l l l l l}
+\Needspace{10\baselineskip}
+{\scriptsize\setstretch{1}
+\begin{longtable}{l l l l l l}
+\caption{Interface requirements traceability.}\label{tab:app-trace-interface}\\
 \hline
 \textbf{ID} & \textbf{Parent} & \textbf{Need} & \textbf{Priority} & \textbf{Prototype} & \textbf{Test} \\
 \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Parent} & \textbf{Need} & \textbf{Priority} & \textbf{Prototype} & \textbf{Test} \\
+\hline
+\endhead
 IR-01 & SYS-01 & SN-01 & Major & P-02 & VT-10 \\
 IR-02 & SYS-02 & SN-02 & Critical & P-03 & VT-10 \\
 IR-03 & SYS-01 & SN-01 & Major & P-01 & VT-10 \\
@@ -203,20 +220,22 @@ IR-04 & SYS-04 & SN-03 & Major & P-04 & VT-10 \\
 IR-05 & SYS-04 & SN-03 & Major & P-05 & VT-10 \\
 IR-06 & SYS-06 & SN-05 & Major & P-06 & VT-10 \\
 \hline
-\end{tabular}
-\end{table}
+\end{longtable}}
 
+\Needspace{10\baselineskip}
 \CourseSubsection{Verification Test Definitions}
 
-\begin{table}[H]
-\centering
-\caption{Planned verification tests.}
-\label{tab:app-verification}
-\footnotesize
-\begin{tabular}{p{0.12\linewidth} p{0.31\linewidth} p{0.43\linewidth}}
+{\footnotesize\setstretch{1}
+\begin{longtable}{p{0.12\linewidth} p{0.31\linewidth} p{0.43\linewidth}}
+\caption{Planned verification tests.}\label{tab:app-verification}\\
 \hline
 \textbf{ID} & \textbf{Test} & \textbf{Verification Objective} \\
 \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Test} & \textbf{Verification Objective} \\
+\hline
+\endhead
 VT-01 & Motor movement & Verify movement commands and target speed. \\
 VT-02 & Golfer following & Measure following distance and response to golfer movement. \\
 VT-03 & Obstacle detection & Measure detection range and sensor response. \\
@@ -232,48 +251,51 @@ VT-12 & Braking & Measure deceleration and stopping distance on level grass unde
 VT-13 & Club-out interlock & Verify the cart does not move toward the golfer while a club is out of the bag. \\
 VT-14 & Inspection & Verify guard gaps, fusing, enclosure rating, and static tip angle. \\
 \hline
-\end{tabular}
-\end{table}
+\end{longtable}}
 
+\Needspace{10\baselineskip}
 \CourseSubsection{Critical Requirement Relationships}
 
-\begin{table}[H]
-\centering
-\caption{Critical requirement relationships.}
-\label{tab:app-critical-relations}
-\footnotesize
-\begin{tabular}{p{0.12\linewidth} p{0.23\linewidth} p{0.27\linewidth} p{0.23\linewidth}}
+{\footnotesize\setstretch{1}
+\begin{longtable}{p{0.12\linewidth} p{0.23\linewidth} p{0.27\linewidth} p{0.23\linewidth}}
+\caption{Critical requirement relationships.}\label{tab:app-critical-relations}\\
 \hline
 \textbf{ID} & \textbf{Function} & \textbf{Logical Element} & \textbf{Verification} \\
 \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Function} & \textbf{Logical Element} & \textbf{Verification} \\
+\hline
+\endhead
 MC-04 & Inhibit motor actuation & Safety interlock and motor-control subsystem & VT-07 \\
 FL-04 & Detect loss of tracking & Following controller and signal monitor & VT-08 \\
 OB-04 & Prevent forward movement near obstacles & Obstacle monitor and safety controller & VT-04 \\
 OB-05 & Detect invalid sensor information & Sensor validation logic & VT-11 \\
 \hline
-\end{tabular}
-\end{table}
+\end{longtable}}
 
 
+\Needspace{10\baselineskip}
 \CourseSubsection{Stretch Goal Requirements}
 
-\begin{table}[H]
-\centering
-\caption{Optional stretch goal requirements.}
-\label{tab:app-stretch}
-\footnotesize
-\begin{tabular}{p{0.13\linewidth} p{0.70\linewidth}}
+{\footnotesize\setstretch{1}
+\begin{longtable}{p{0.13\linewidth} p{0.70\linewidth}}
+\caption{Optional stretch goal requirements.}\label{tab:app-stretch}\\
 \hline
 \textbf{ID} & \textbf{Optional Requirement} \\
 \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Optional Requirement} \\
+\hline
+\endhead
 SG-01 & The ASCC may record shot locations and distances for later review. \\
 SG-02 & The ASCC may recommend golf clubs using course information and recorded shot data. \\
 SG-03 & The ASCC may provide speech-based status updates and user interaction. \\
 SG-04 & The ASCC may provide a voice functionality to provide information through sound.\\
 SG-05 & The ASCC may provide a voice speech recognition feature for commands. \\
 \hline
-\end{tabular}
-\end{table}
+\end{longtable}}
 
 \CourseSection{Detailed Hazard Analysis}\label{app:hazards}
 
@@ -298,13 +320,10 @@ H-04 & \textbf{E-stop fails or is too slow.} The radio link drops, the stop is r
 \addlinespace[2pt]
 H-05 & \textbf{Cart rolls away or tips over.} Power is cut on a slope and the hub motors freewheel, or the cart turns across a slope with a tall, loaded bag & ISO~13482 & Tips at $\arctan(w/2h)$ for track width $w$ and centre-of-gravity height $h$ measured at T-DRV-3, compared with the site slope & 3C Medium & 3D Medium \\
 \addlinespace[2pt]
-H-06 & \textbf{Fingers or straps caught.} The exposed hub wheels sit close to the frame and caster & ISO~13857, ISO~13854 & Guard gaps measured at T-INS-1 and compared with the minimum gaps for fingers and hands & 3D Medium & 4D Low \\
 H-06 & \textbf{Fingers or straps caught.} The exposed hub wheels sit close to the frame and caster & ISO~13857~\cite{iso13857}, ISO~13854~\cite{iso13854} & Guard gaps measured at T-INS-1 and compared with the minimum gaps for fingers and hands & 3D Medium & 4D Low \\
 \addlinespace[2pt]
-H-07 & \textbf{Battery fire, burn, or shock.} The 25.2\,V lithium-ion pack, new wiring to the \acs{DC-DC} converter, short circuits, and charging & UL~2272, IEC~62133-2 & About 66\,Wh stored (25.2\,V $\times$ 2.6\,Ah, from the GOTRAX pack label) & 1E Medium & 1E Medium \\
 H-07 & \textbf{Battery fire, burn, or shock.} The 25.2\,V lithium-ion pack, new wiring to the \acs{DC-DC} converter, short circuits, and charging & UL~2272~\cite{ul2272}, IEC~62133-2~\cite{iec62133-2} & About 66\,Wh stored (25.2\,V $\times$ 2.6\,Ah, from the GOTRAX pack label) & 1E Medium & 1E Medium \\
 \addlinespace[2pt]
-H-08 & \textbf{Water reaches the electronics.} Dew on the grass or rain during an outdoor test & IEC~60529 & Enclosure rating compared with IP54 (PW-03) & 3D Medium & 3E Medium \\
 H-08 & \textbf{Water reaches the electronics.} Dew on the grass or rain during an outdoor test & IEC~60529~\cite{iec60529} & Enclosure rating compared with IP54 (PW-03) & 3D Medium & 3E Medium \\
 \addlinespace[2pt]
 H-09 & \textbf{Golfer's swing and the cart.} The golfer swings at a cart within reach, or the cart moves into the golfer mid-swing & USGA Equipment Rules & A swing reaches about 1.9\,m, which covers most of the 1--3\,m following distance in FL-03 & 3C Medium & 3E Medium \\
@@ -431,15 +450,18 @@ VT-09, VT-10, all \\
 
 Table~\ref{tab:milestones} gives the dates, owners, dependencies, and verification tests for each stage in Table~\ref{tab:prototypes}. A milestone is complete when the matching stage of its test in Table~\ref{tab:app-verification} passes. Table~\ref{tab:stretch} lists the stretch milestones, which map to the stretch goals in Table~\ref{tab:app-stretch}.
 
-\begin{table}[!htbp]
-\centering
-\caption{\acs{MVP} milestones. All due dates are Fridays between November 2026 and March 2027.}
-\label{tab:milestones}
-\footnotesize\renewcommand{\arraystretch}{1.0}
-\begin{tabularx}{\linewidth}{@{}L{0.42in} Y L{1.2in} L{0.55in} L{0.48in} L{0.55in}@{}}
+% longtable (not a float) so this table can continue onto the next page.
+{\footnotesize\setstretch{1}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{@{}L{0.42in} L{2.58in} L{1.2in} L{0.55in} L{0.48in} L{0.55in}@{}}
+\caption{\acs{MVP} milestones. All due dates are Fridays between November 2026 and March 2027.}\label{tab:milestones}\\
 \rowcolor{MidGray}
 \TableHeader{ID} & \TableHeader{Milestone} & \TableHeader{Depends on} & \TableHeader{Lead} & \TableHeader{Due} & \TableHeader{Test} \\
 \midrule
+\endfirsthead
+\rowcolor{MidGray}
+\TableHeader{ID} & \TableHeader{Milestone} & \TableHeader{Depends on} & \TableHeader{Lead} & \TableHeader{Due} & \TableHeader{Test} \\
+\midrule
+\endhead
 \multicolumn{6}{@{}l}{\textit{P-01 Drive base}} \\
 DRV-1 & Firmware flashed, and the Pi spins both wheels over \acs{UART} with the wheels raised & -- & Jp & 13 Nov & VT-01 \\
 DRV-2 & Speed and current limits, serial-timeout stop, and kill switch checked on the bench & DRV-1 & Jp & 20 Nov & VT-01 \\
@@ -476,8 +498,7 @@ INT-2 & Full system running on flat indoor ground & INT-1, TRK-4, SAF-2, SAF-4 &
 INT-3 & Field test of every \acs{MVP} requirement, including battery runtime & INT-2 & All & 12 Mar & VT-01 to VT-11 \\
 INT-4 & A golfer plays a simulated hole using only the cart & INT-3 & All & 19 Mar & Sec.~\ref{sec:testing} \\
 \bottomrule
-\end{tabularx}
-\end{table}
+\end{longtable}}
 
 \begin{table}[!htbp]
 \centering
@@ -545,7 +566,6 @@ Table~\ref{tab:design-decisions} supports Section~\ref{sec:func-overview}. Table
 \TableHeader{Decision and drivers} & \TableHeader{Why, and why not the alternatives} \\
 \midrule
 \textbf{DD-1} Used hoverboard, mainboard reflashed with open-source \acs{FOC} firmware~\cite{feruFoc} \newline \emph{\mbox{SN-01}, \mbox{SN-05}; \mbox{MC-01}, \mbox{MC-03}; budget} &
-One unit supplies two Hall-sensed hub motors for differential steering, the inverter, and a 25.2\,V, 2.6\,Ah pack with \acs{BMS} (GOTRAX label). Closed-loop speed mode holds speed under load, and speed and current limits run on the mainboard rather than the Pi (H-03). \emph{Used motorized golf cart:} the proposal's \$375 for cart, controller, and battery takes 63\% of the budget. \emph{Separate motors and controller:} adds the wheels, mounts, and control tuning that the hoverboard includes. Accepted cost: small wheels on grass (C-7). \\
 One unit supplies two Hall-sensed hub motors for differential steering, the inverter, and a 25.2\,V, 2.6\,Ah pack with \acs{BMS} (GOTRAX label). Closed-loop speed mode holds speed under load, and speed and current limits run on the mainboard rather than the Pi (H-03). Hoverboard parts have carried robots outdoors in public~\cite{bu2023trash}, on an ODrive controller rather than the stock board~\cite{cornellHoverboard}. \emph{Used motorized golf cart:} the proposal's \$375 for cart, controller, and battery takes 63\% of the budget. \emph{Separate motors and controller:} adds the wheels, mounts, and control tuning that the hoverboard includes. Accepted cost: small wheels on grass (C-7). \\
 \addlinespace[3pt]
 \textbf{DD-2} \acs{UWB} tag on the golfer, anchors on the cart \newline \emph{\mbox{SN-01}; \mbox{FL-01} to \mbox{FL-04}} &
@@ -582,8 +602,6 @@ I18 & F3.4 $\rightarrow$ F1.1 & \leavevmode\acs{UART} at 115200 baud, 3.3\,V log
 I5 & F4.1 $\rightarrow$ F4.2 & Tag \acsp{UID} over \acs{SPI}, up to 10\,Mbit/s~\cite{mfrc522ds} & IR-04 \\
 I1 & F5.1 $\rightarrow$ F5.2 & \leavevmode\acs{NMEA} position over \acs{UART}, at least 1\,Hz~\cite{neom8ds} & CD-02 \\
 I3, I7 & F5.3, F4.3 $\rightarrow$ F5.4 & Distance, inventory, and alerts on a display of at least 5\,in diagonal & IR-05 \\
-E1, E2 & F6.1 $\rightarrow$ F1.2 & 25.2\,V nominal, 29.4\,V at full charge, 2.6\,Ah (GOTRAX pack label); 15\,A per motor default limit~\cite{feruFoc} & IR-06 \\
-E6 & F6.2 $\rightarrow$ electronics & 5\,V; the Pi~5 alone draws up to 5\,A & IR-06 \\
 E1, E2 & F6.1 $\rightarrow$ F1.2 & 25.2\,V nominal, 29.4\,V at full charge, 2.6\,Ah (GOTRAX pack label); 15\,A per motor default limit~\cite{feruFoc} & IR-06 \\
 E6 & F6.2 $\rightarrow$ electronics & 5\,V; the Pi~5 alone draws up to 5\,A~\cite{rpi5brief} & IR-06 \\
 \bottomrule
@@ -691,7 +709,6 @@ Figure~\ref{fig:setups} shows the set-ups for Table~\ref{tab:tests-body} and the
 \addlinespace[2pt]
 \mbox{T-INS-2} (P-06) & H-07 & Inspect fuse, wiring, and strain relief; measure accessory current at INT-1 & Fuse rating below wire ampacity and above measured current \\
 \addlinespace[2pt]
-\mbox{T-INS-3} (P-06) & H-08 & Inspect enclosure and cable entries & Meets IP54 (PW-03) \\
 \mbox{T-INS-3} (P-06) & H-08 & Inspect enclosure and cable entries & Meets IP54 (PW-03)~\cite{iec60529} \\
 \bottomrule
 \end{tabularx}
@@ -719,28 +736,31 @@ SN-05 Reliable operation & All three runs on one charge & No software restart or
 
 \begin{table}[H]
 \centering
-\caption{Estimated ASCC bill of materials (CAD).}
+\caption{ASCC bill of materials (CAD). Remaining items are high estimates so the total stays within the \$600 budget.}
 \label{tab:resource-budget}
 \small
-\begin{tabular}{p{0.42\linewidth} c r p{0.24\linewidth}}
+\begin{tabular}{p{0.50\linewidth} c r p{0.18\linewidth}}
 \hline
 \textbf{Component} & \textbf{Qty.} & \textbf{Cost} & \textbf{Source} \\
 \hline
-Raspberry Pi 5 (existing) & 1 & \$0 & Owned \\
-Raspberry Pi display & 1 & \$40 & ~\cite{waveshareDisplay} \\
-Ultrasonic sensors (existing) & Multiple & \$0 & Owned \\
-Used GOTRAX hoverboard: hub motors, mainboard, 25.2\,V pack, charger & 1 & \$75 & Purchased (used) \\
-\acs{RFID} club tags & 1 set & \$30 & Purchased \\
-ESP32 board & 1 & \$25 & Purchased \\
-PN5180 \acs{RFID} reader & 1 & \$20 & Purchased \\
-TF-Luna \acs{LiDAR} sensor & 1 & \$50 & ~\cite{robotshopTfluna} \\
-\acs{GPS} module & 1 & \$30 & ~\cite{rotorgeeksGps} \\
-Golf push cart (existing) & 1 & \$0 & Owned \\
-Mounting hardware & Assorted & \$30 & ~\cite{digikeyCanada} \\
-Wiring, connectors, switches & Assorted & \$30 & ~\cite{digikeyCanada} \\
-Tax and shipping & -- & \$75 & -- \\
+\multicolumn{4}{l}{\textit{Bought}} \\
+Used GOTRAX hoverboard (hub motors, 25.2\,V pack, charger), \acs{RFID} club tags, ESP32 board, PN5180 \acs{RFID} reader & 1 set & \$150 & Purchased \\
+ZS-X11H hoverboard motor controllers & 2 & \$45 & Purchased \\
+Front swivel wheel & 1 & \$30 & Purchased \\
+Display & 1 & \$70 & Purchased \\
+Mounting hardware, wiring, connectors & Assorted & \$20 & Purchased \\
+Raspberry Pi 5, ultrasonic sensors, golf push cart, TF-Luna \acs{LiDAR} & -- & \$0 & Owned \\
+\textbf{Spent to date} & & \textbf{\$315} & \\
 \hline
-\textbf{Total} & & \textbf{\$405} & \\
+\multicolumn{4}{l}{\textit{To be bought or borrowed from the ECE lab (estimated)}} \\
+Additional wiring and connectors & Assorted & \$50 & \cite{digikeyCanada} \\
+\acs{GPS} and \acs{UWB} modules & -- & \$100 & \cite{rotorgeeksGps} \\
+E-stop components & -- & \$50 & Estimate \\
+Tax and shipping & -- & \$50 & Estimate \\
+\textbf{Estimated remaining} & & \textbf{\$250} & \\
+\hline
+\textbf{Estimated total} & & \textbf{\$565} & \\
+\textbf{Left of the \$600 budget} & & \textbf{\$35} & \\
 \hline
 \end{tabular}
 \end{table}

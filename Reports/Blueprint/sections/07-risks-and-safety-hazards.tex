@@ -12,12 +12,7 @@
 
 Hazards were identified and reduced using the process in ISO~12100~\cite{iso12100} and rated with the MIL-STD-882E risk matrix~\cite{milstd882e}, which scores severity from 1 (catastrophic) to 4 (negligible) and likelihood from A (frequent) to E (improbable). Table~\ref{tab:hazards} (Appendix~\ref{app:hazards}) lists each hazard, its cause, the standard that covers it, its size, and its rating before and after mitigation. The most serious is the cart moving without a valid command, for example after the Pi crashes. Most mitigations make a hazard less likely rather than less harmful, and the matrix rates a moderate-harm hazard as medium whether it is occasional or improbable, so most ratings stay medium. Technical and schedule risks are covered in Section~\ref{sec:approach-contingency}.
 
-Speed sets the size of the motion hazards. A cart moving at speed $v$ that reacts after time $t_r$ and brakes at $a$ needs a stopping distance of
-\begin{equation}
-d = v\,t_r + \frac{v^2}{2a} .
-\label{eq:stopping}
-\end{equation}
-With a 0.3\,s reaction time and 2\,m/s$^2$ braking, the cart stops within 1.0\,m at 1.5\,m/s but needs 1.6\,m at 2\,m/s. This is why speed is capped at 1.5\,m/s and the cart keeps at least 1\,m from the golfer. The drive test (DRV-4) measures the actual braking on grass, and the speed cap is lowered if it falls short (C-9).
+Speed sets the size of the motion hazards. By Eq.~\eqref{eq:stopping}, with a 0.3\,s reaction time and 2\,m/s$^2$ braking, the cart stops within 1.0\,m at 1.5\,m/s but needs 1.6\,m at 2\,m/s. This is why speed is capped at 1.5\,m/s and the cart keeps at least 1\,m from the golfer. The drive test (DRV-4) measures the actual braking on grass, and the speed cap is lowered if it falls short (C-9).
 
 \CourseSubsection{Risk Mitigation and Residual Risk}\label{sec:risks-mitigation}
 
