@@ -1,34 +1,177 @@
-
 \CourseSection{Requirements Specifications}
 \label{sec:requirements}
 
 \CourseSubsection{Stakeholder Needs and Requirements Hierarchy}
 
-Five stakeholder needs (carrying the equipment, safety, club management, course information, and reliable operation) are broken down into system and subsystem requirements, with safety given priority~\cite{iso12100} (Tables~\ref{tab:app-stakeholder} and~\ref{tab:app-system}).
+Five stakeholder needs---equipment transportation, safety, club management, course information, and reliable operation---are decomposed into system and subsystem requirements, prioritizing safety~\cite{iso12100}. Requirements are classified as Critical, Major, or Minor, as summarized in Table~\ref{tab:req-summary}.
+
+\begin{table}[H]
+\centering
+\setstretch{1}
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\caption{Summary of MVP requirements, criticality, and verification.}
+\label{tab:req-summary}
+\begin{tabularx}{\linewidth}{@{}L{0.85in} Y L{0.48in} L{0.65in}@{}}
+\toprule
+\TableHeader{Requirement} &
+\TableHeader{Function and acceptance target} &
+\TableHeader{Priority} &
+\TableHeader{Test} \\
+\midrule
+
+SYS-01 \newline FL-01--03, MC-01, MC-03 &
+Follow the designated golfer at 1--3\,m and achieve at least 1.4\,m/s under load. &
+Major & VT-01, 02 \\
+
+SYS-02 \newline OB-01--05 &
+Detect obstacles at a minimum of 1\,m, stop within the validated stopping zone, and inhibit startup on sensor faults. &
+Critical & VT-03, 04, 11 \\
+
+MC-06, MC-08 &
+Decelerate at $\geq 2$\,m/s$^2$ and limit speed to 1.5\,m/s. &
+Critical & VT-01, 12 \\
+
+SYS-03 \newline MC-02, 04, 05, 07 &
+Emergency stop overrides movement, initiates braking within 100\,ms, and requires manual reset. &
+Critical & VT-07 \\
+
+FL-04 &
+Stop on tracking-signal loss exceeding 0.5\,s. &
+Critical & VT-08 \\
+
+OB-06 &
+Prevent movement toward the golfer while a club is absent. &
+Critical & VT-13 \\
+
+SYS-04 \newline CT-01--03 &
+Identify registered clubs, issue missing-club alerts, and achieve at least 90\% identification accuracy. &
+Major & VT-05 \\
+
+SYS-05 \newline CD-01--03 &
+Display hole information and distance to the green within 5\,m of the reference distance. &
+Minor & VT-06 \\
+
+SYS-06 \newline PW-01 &
+Operate for at least one hour on one charge. &
+Major & VT-09 \\
+
+MC-09, PW-02--03 &
+Limit operating slope, protect accessory wiring with a fuse, and provide an IP54 enclosure. &
+Major & VT-14 \\
+
+IR-02 &
+Transmit valid obstacle-distance measurements. &
+Critical & VT-10 \\
+
+IR-01, IR-03--06 &
+Support tracking, motor commands, RFID, display, and power interfaces. &
+Major & VT-10 \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The complete requirements hierarchy and individual traceability mappings are provided in Appendix~\ref{app:requirements}.
 
 \CourseSubsection{Functional Requirements}
 
-The cart follows one tagged golfer using \ac{UWB} ranging rather than a camera~\cite{zhang2024stroller}. Obstacle detection, the e-stop, club tracking, and the distance display are separate subsystems, so each can be tested on its own (Table~\ref{tab:app-functional}).
+The cart follows a tagged golfer using \ac{UWB} ranging~\cite{zhang2024stroller}. Obstacle detection, emergency stopping, club tracking, and distance display are independently testable subsystems.
 
 \CourseSubsection{Non-Functional and Interface Requirements}
 
-The cart's speed and distance requirements are based on an average adult walking speed of 1.4\,m/s~\cite{bohannon2011walking} (MC-03). The stopping distance is calculated as
+The target walking speed is 1.4\,m/s~\cite{bohannon2011walking} (MC-03). Stopping distance is calculated as
 \begin{equation}
 d = v\,t_r + \frac{v^2}{2a}.
 \label{eq:stopping}
 \end{equation}
-With a reaction time of 0.3\,s and braking deceleration of at least 2\,m/s$^2$ (MC-06), the stopping distance at 1.5\,m/s is approximately 1\,m. This informs the speed cap (MC-08), minimum following distance (FL-03), and obstacle detection range (OB-03). The maximum following distance of 3\,m ensures convenient access to the clubs and display.
 
-The 5\,m distance accuracy (CD-03) supports club selection and accounts for typical \ac{GPS} receiver error~\cite{neom8ds}. The 90\% \ac{RFID} read rate (CT-03) accounts for interference from metal shafts~\cite{dobkin2005rfid}, with repeated scans improving inventory reliability. The one-hour battery runtime (PW-01) supports three simulated holes with sufficient margin (Tables~\ref{tab:app-performance} and~\ref{tab:app-interface}).
+A reaction time of 0.3\,s and braking deceleration of 2\,m/s$^2$ (MC-06) yield a stopping distance of approximately 1.01\,m at 1.5\,m/s, informing the speed cap (MC-08), following distance (FL-03), and obstacle detection range (OB-03). These thresholds require validation with an adequate stopping margin.
+
+The 5\,m distance accuracy (CD-03) accounts for \ac{GPS} receiver error~\cite{neom8ds}, while the 90\% \ac{RFID} read rate (CT-03) accounts for metal interference~\cite{dobkin2005rfid}. The one-hour runtime (PW-01) targets three simulated holes.
+
+\paragraph{Energy Budget and Battery Runtime.}
+
+The 25.2\,V, 2.6\,Ah battery provides 65.5\,Wh, with an assumed usable capacity of 55.7\,Wh (85\%). For a 30\,kg loaded cart, rolling resistance coefficient of 0.04, and drivetrain efficiency of 65\%, motor power at 1.5\,m/s is estimated as
+\begin{equation}
+P_{\mathrm{motor}} = \frac{C_{rr}mgv}{\eta_m}
+= \frac{0.04(30)(9.81)(1.5)}{0.65}
+= 27.2\,\mathrm{W}.
+\label{eq:motor-power}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setstretch{1}
+\renewcommand{\arraystretch}{0.9}
+\caption{Preliminary system energy budget.}
+\label{tab:energy-budget}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Subsystem} & \textbf{Power (W)} & \textbf{1-h Energy (Wh)} \\
+\midrule
+Motors (combined)       & 27.2 & 27.2 \\
+Raspberry Pi 5          & 8.0  & 8.0  \\
+Touchscreen             & 4.0  & 4.0  \\
+LiDAR                   & 3.0  & 3.0  \\
+Ultrasonic sensors      & 0.4  & 0.4  \\
+GPS                     & 0.3  & 0.3  \\
+RFID                    & 1.5  & 1.5  \\
+UWB                     & 0.5  & 0.5  \\
+ESP32                   & 0.3  & 0.3  \\
+Conversion losses       & 2.0  & 2.0  \\
+\midrule
+\textbf{Total} & \textbf{47.2} & \textbf{47.2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Using the shared battery and estimated loads in Table~\ref{tab:energy-budget}, continuous runtime is
+\begin{equation}
+t = \frac{E_{\mathrm{usable}}}{P_{\mathrm{total}}}
+= \frac{55.7}{47.2}
+= 1.18\,\mathrm{h}.
+\label{eq:battery-runtime}
+\end{equation}
+
+The estimated 71-minute runtime exceeds PW-01, but doubling rolling resistance reduces it to 45 minutes. Actual motor consumption, acceleration losses, and usable battery capacity remain unverified and will be evaluated through VT-09.
 
 \CourseSubsection{Safety and Fault Requirements}
 
-The e-stop overrides all other commands and must start braking within 100\,ms (MC-07), well inside the 0.3\,s reaction time. After a stop, the cart stays still until it is manually reset (MC-05)~\cite{iso13850}. If the cart loses the golfer's tag for 0.5\,s it stops (FL-04), which limits travel without tracking to 0.75\,m, inside the 1\,m gap. It will not start with faulty obstacle readings (OB-05) and will not move toward the golfer while a club is out of the bag (OB-06), because a swing with a club of up to 48\,in~\cite{usgaEquipmentRules} reaches about 1.9\,m, inside the following distance (Tables~\ref{tab:app-safety} and~\ref{tab:app-verification}).
+The e-stop overrides movement, initiates braking within 100\,ms (MC-07), and requires manual reset (MC-05)~\cite{iso13850}. Tracking loss exceeding 0.5\,s triggers stopping (FL-04), allowing 0.75\,m of travel before braking. Invalid obstacle readings prevent startup (OB-05), while the club-out interlock prevents movement toward the golfer (OB-06) to reduce swing-related risks~\cite{usgaEquipmentRules}.
 
 \CourseSubsection{Critical Requirements and Traceability}
 
-Critical requirements are verified before the cart runs on its own. For example, MC-04 cuts the motors during an e-stop and is verified by VT-07 (Tables~\ref{tab:app-trace-functional}, \ref{tab:app-trace-interface}, and~\ref{tab:app-critical-relations}).
+Critical requirements must pass verification before autonomous operation. Table~\ref{tab:req-summary} links each requirement group to its verification tests, while Table~\ref{tab:trace-summary} connects representative stakeholder needs to prototypes and milestones.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setstretch{1}
+\caption{Representative requirement-to-milestone traceability.}
+\label{tab:trace-summary}
+\begin{tabularx}{\linewidth}{@{}l l l l Y@{}}
+\toprule
+\TableHeader{Need} &
+\TableHeader{Requirement} &
+\TableHeader{Prototype} &
+\TableHeader{Test} &
+\TableHeader{Milestone} \\
+\midrule
+SN-01 & FL-03 & P-02 & VT-02 & TRK-4 \\
+SN-02 & MC-04, 07 & P-01 & VT-07 & SAF-3 \\
+SN-02 & OB-04, 05 & P-03 & VT-04, 11 & SAF-2 \\
+SN-02 & OB-06 & P-03 & VT-13 & SAF-4 \\
+SN-03 & CT-03 & P-04 & VT-05 & BAG-2 \\
+SN-04 & CD-03 & P-05 & VT-06 & GPS-2 \\
+SN-05 & PW-01 & P-06 & VT-09 & INT-3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The complete traceability matrices and verification definitions are retained in Appendix~\ref{app:requirements}.
 
 \CourseSubsection{Stretch Goals}
 
-Shot tracking, club recommendations, and voice control are stretch goals and are not part of the acceptance criteria (Table~\ref{tab:app-stretch}).
+Shot tracking, club recommendations, and voice control are optional and excluded from mandatory acceptance criteria.
