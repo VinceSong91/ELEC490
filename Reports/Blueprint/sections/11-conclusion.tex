@@ -2,10 +2,8 @@
 \CourseSection{Conclusion}
 \label{sec:conclusion}
 
-Walking golfers carry their clubs and track them by hand, and existing carts and trackers each solve only one problem. The \ac{ASCC} solves both with one cart that follows the golfer's tag, tracks every club, and shows the distance to the green, scoped to one prototype on dry, flat grass.
+The ASCC integrates autonomous golfer following, RFID club tracking, and distance-to-green measurement into a single prototype designed for flat, dry grass. Stakeholder needs are linked to requirements, validation tests, and project milestones. The design targets a maximum speed of 1.5 m/s, a stopping distance of approximately 1 m, and successful completion of three simulated holes on one charge.
 
-The design forms one traceable chain: each stakeholder need breaks down into requirements (Appendix~\ref{app:requirements}), each requirement is built into a prototype and checked by a named test (Appendix~\ref{app:tests}), and each test closes a milestone (Appendix~\ref{app:approach}). The key numbers come from one calculation: a 0.3\,s reaction and 2\,m/s$^2$ braking stop the cart within 1\,m at 1.5\,m/s, which sets the speed cap, following distance, and detection range. Success means the integrated cart passes every test and a golfer completes three simulated holes on one charge using only the cart.
+The project remains feasible within the 600 CAD budget, with an estimated cost of 565 CAD and two weeks of schedule flexibility. Key risks include braking performance on grass, RFID reliability near metal shafts, and battery runtime, with contingencies outlined in Table 18.
 
-The plan is feasible: the estimated \$565 cost is within the \$600 budget, the schedule keeps two weeks of slack, and the team already uses the Raspberry Pi and Python. The main weaknesses are that braking on grass, tag reads near metal shafts, and the 66\,Wh battery's runtime are still unproven, so the stopping distance, club inventory, or one-hour runtime could fall short; each has a contingency in Table~\ref{tab:contingencies}. The cart is also limited to flat, dry ground, and it measures distance from the cart rather than the ball, which future work could address with tilt sensing and a position offset from the golfer's tag.
-
-The team has bought the hoverboard and the club-tracking parts. The next steps are to flash the mainboard by 13~November and to test tag reads in the real bag by 27~November.
+The hoverboard and club-tracking components have been purchased. The next steps involve mainboard configuration, RFID testing, and subsystem integration. Future improvements could address uneven terrain and more accurate distance-to-green measurements.

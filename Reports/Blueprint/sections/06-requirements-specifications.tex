@@ -12,14 +12,14 @@ The cart follows one tagged golfer using \ac{UWB} ranging rather than a camera~\
 
 \CourseSubsection{Non-Functional and Interface Requirements}
 
-The speed and distance requirements follow from how golfers walk and how quickly the cart can stop. Golfers walk between shots at about 1.4\,m/s, the top of the average adult range~\cite{bohannon2011walking}, so the cart must reach that speed (MC-03). A cart moving at speed $v$ that reacts after time $t_r$ and brakes at deceleration $a$ needs a stopping distance of
+The cart's speed and distance requirements are based on an average adult walking speed of 1.4\,m/s~\cite{bohannon2011walking} (MC-03). The stopping distance is calculated as
 \begin{equation}
-d = v\,t_r + \frac{v^2}{2a} .
+d = v\,t_r + \frac{v^2}{2a}.
 \label{eq:stopping}
 \end{equation}
-With the 0.3\,s reaction time carried over from the proposal and braking of at least 2\,m/s$^2$ (MC-06), about a fifth of gravity, a cart at 1.5\,m/s stops within 1.0\,m but needs 1.6\,m at 2\,m/s. This sets the speed cap (MC-08), the 1\,m minimum following distance (FL-03), and the 1\,m obstacle detection range (OB-03). The 3\,m upper limit keeps the bag two or three steps away, so the golfer can pick a club without walking back for it, and keeps the display readable from beside the ball.
+With a reaction time of 0.3\,s and braking deceleration of at least 2\,m/s$^2$ (MC-06), the stopping distance at 1.5\,m/s is approximately 1\,m. This informs the speed cap (MC-08), minimum following distance (FL-03), and obstacle detection range (OB-03). The maximum following distance of 3\,m ensures convenient access to the clubs and display.
 
-The 5\,m distance accuracy (CD-03) is about half the 10-yard (9\,m) gap between a golfer's consecutive irons, so the error rarely changes which club is chosen, and it is twice the \ac{GPS} receiver's typical error~\cite{neom8ds}. The 90\% \ac{RFID} read rate (CT-03) allows for metal shafts weakening the tags~\cite{dobkin2005rfid}; because a golfer removes one club at a time while the cart is stopped, the bag can read each club several times before deciding. A walking round takes about four hours, or roughly 13 minutes per hole, so the 1-hour runtime (PW-01) covers the three-hole validation with margin, while a full round would need about four times the battery (Tables~\ref{tab:app-performance} and~\ref{tab:app-interface}).
+The 5\,m distance accuracy (CD-03) supports club selection and accounts for typical \ac{GPS} receiver error~\cite{neom8ds}. The 90\% \ac{RFID} read rate (CT-03) accounts for interference from metal shafts~\cite{dobkin2005rfid}, with repeated scans improving inventory reliability. The one-hour battery runtime (PW-01) supports three simulated holes with sufficient margin (Tables~\ref{tab:app-performance} and~\ref{tab:app-interface}).
 
 \CourseSubsection{Safety and Fault Requirements}
 
