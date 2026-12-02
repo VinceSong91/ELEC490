@@ -9,34 +9,46 @@
 %   e-stop is built in P-03 (SAF-3). Align one way or the other.
 % - V&V: no VT test yet covers the chassis (DRV-3).
 % TODO (open questions): confirm final demo date (assumed late March 2027);
-% confirm Vince's track and the DRV-3 owner; confirm an indoor space for winter
-% motion testing; confirm the hoverboard mainboard type (decides C-1).
+% confirm Vince's track and the DRV-3 owner (suggest Vince, to balance Jp's
+% Nov-Dec load); confirm an indoor space for winter motion testing; confirm the
+% hoverboard mainboard type (decides C-1).
 
-\CourseSubsection{Development Strategy and Division of Labour}\label{sec:approach-strategy}
+\CourseSubsection{Development Strategy}\label{sec:approach-strategy}
 
-The \ac{ASCC} will be developed incrementally, with each subsystem tested as its own prototype (P-01 to P-05) before it joins the full cart (P-06).
-
-The drive base (P-01), safety layer (P-03), and golfer following (P-02) are built in that order, since following cannot be tested until the cart can drive and stop. The smart bag (P-04) and distance display (P-05) need no motion, so they are developed in parallel on the bench. The parts most likely to fail are tested first~\cite[\S 6.4]{nasaHandbook}, in November and December: flashing the mainboard, reading tags near metal club shafts, and measuring the range and direction to the golfer's tag. The e-stop is working before the first following test.
-
-Jp leads the drive base and following, Connor the smart bag and display, and Vince the safety layer and the power, wiring, and mounting. The whole team completes integration, and each member has milestones every month (Table~\ref{tab:milestones}, Appendix~\ref{app:approach}).
-% TODO: confirm Vince's track (assumed P-03 + integration hardware).
-% TODO: DRV-3 (chassis) owner. Team assigned all DRV to Jp; suggest moving it to
-% Vince to balance Jp's Nov-Dec load. Vince also mounts the obstacle sensors on
-% the chassis for SAF-2.
-
-\CourseSubsection{Prototype Development Plan}\label{sec:approach-prototypes}
-
-Table~\ref{tab:prototypes} (Appendix~\ref{app:approach}) gives each prototype's purpose, scope, development stages, requirements, and tests. Each stage ends at a milestone, which is complete when its test passes. The safety layer includes the club-out interlock because a golfer's swing reaches about 1.9\,m, inside the following distance (Table~\ref{tab:hazards}), and the smart bag already knows when a club is out.
+Each subsystem is built and tested as its own prototype before joining the integrated cart (Figure~\ref{fig:gantt}; stages in Table~\ref{tab:prototypes}, Appendix~\ref{app:approach}). The drive base (P-01), safety layer (P-03), and following (P-02) are built in that order, so the e-stop works before the first following test. The smart bag (P-04) and display (P-05) need no motion and are developed in parallel on the bench. The riskiest items (flashing the mainboard, reading tags near metal shafts, and \acs{UWB} range and bearing) are tested first, in November~\cite[\S 6.4]{nasaHandbook}. Jp leads the drive base and following, Connor the bag and display, and Vince the safety layer, power, and wiring; integration is shared.
 
 
-\CourseSubsection{Milestones and Dependencies}\label{sec:approach-milestones}
+\CourseSubsection{Milestones and Integration}\label{sec:approach-milestones}
 
-Table~\ref{tab:milestones} (Appendix~\ref{app:approach}) schedules the milestones from their dependencies and part lead times. Grass in Kingston is likely under snow from December to March, so the grass driving test (DRV-4) runs on 27~November with weights in place of the bag, and following and integration move indoors until March. Two weeks of slack sit before field testing and one week before the final demonstration.
-% TODO: confirm final demo date (assumed late March 2027).
+Each prototype stage ends in a milestone that is complete when its test passes. Figure~\ref{fig:gantt} shows the schedule, and Table~\ref{tab:milestones} (Appendix~\ref{app:approach}) gives each milestone's dependencies and test. Because Kingston grass is likely under snow from December to March, the grass driving test (DRV-4) runs on 27~November, and following and integration move indoors until March. Two weeks of slack precede field testing, and one precedes the demonstration.
 
-Integration is staged so the cart can always be stopped before anything new is added. First come the drive, safety, and following; then the bag and display are mounted on the stationary cart, with checks that power, wiring, and radio interference are compatible; then the full system runs indoors, and finally in the field. Stretch goals (Table~\ref{tab:stretch}) start only after the milestones they depend on have passed.
+Integration is staged so the cart can always be stopped before anything is added: drive, safety, and following first; then the bag and display on the stationary cart, with power, wiring, and radio-interference compatibility checks; then the full system indoors, and finally in the field. Stretch goals (Table~\ref{tab:stretch}) start only after the milestones they depend on have passed.
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/tikz-gantt}
+\caption{\acs{MVP} milestone schedule, November 2026 to March 2027. Dots mark milestone due dates (Fridays); leads are in brackets.}
+\label{fig:gantt}
+\end{figure}
 
 \CourseSubsection{Contingency Plans}\label{sec:approach-contingency}
 
-Table~\ref{tab:contingencies} (Appendix~\ref{app:approach}) lists each technical, safety, and schedule contingency, what would trigger it, what would change, and which milestones it would delay. The three most likely to move the schedule are an unsupported mainboard, poor tag reads near metal shafts, and early snow, which is why those tests are all due in November.
+Table~\ref{tab:contingencies-key} gives the three contingencies most likely to move the schedule; their tests are due in November, leaving time to react. Table~\ref{tab:contingencies} (Appendix~\ref{app:approach}) lists all ten.
 
+\begin{table}[!htbp]
+\centering
+\caption{Key contingency plans.}
+\label{tab:contingencies-key}
+\footnotesize\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\linewidth}{@{}L{0.32in} L{1.75in} Y L{1.35in}@{}}
+\rowcolor{MidGray}
+\TableHeader{ID} & \TableHeader{Trigger} & \TableHeader{Change to the system or plan} & \TableHeader{Milestones} \\
+\midrule
+C-1 & Mainboard unsupported or flashing fails~\cite{feruFoc} & Community firmware fork, or a used hoverboard with a supported mainboard & DRV-1 up to 2 weeks late \\
+\addlinespace[2pt]
+C-2 & Under 90\% of clubs read near metal shafts~\cite{dobkin2005rfid} & On-metal tags with one antenna per slot; last resort, per-slot presence sensing (loses club identity) & BAG-2 up to 2 weeks late \\
+\addlinespace[2pt]
+C-6 & Snow before DRV-4, INT-3, or INT-4 & Grass tests in November; INT-3 and INT-4 on a cleared lot, reported as a deviation & DRV-4, INT-3, INT-4 \\
+\bottomrule
+\end{tabularx}
+\end{table}

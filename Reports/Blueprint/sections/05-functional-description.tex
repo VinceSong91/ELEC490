@@ -32,8 +32,15 @@ Figure~\ref{fig:logical} (Appendix~\ref{app:functional}) assigns each function t
 
 \CourseSubsection{Physical Architecture}\label{sec:func-physical}
 
-Figure~\ref{fig:physical} (Appendix~\ref{app:functional}) shows the layout. The hoverboard's hub motors are mounted on a rigid axle in the chassis, with a caster at the front. The battery and mainboard sit low to resist tipping, and the obstacle sensors sit low at the front to see low objects. The two \ac{UWB} anchors are spaced as far apart as the frame allows, since wider spacing gives a more accurate direction to the golfer. The \ac{GPS} antenna is high on the handle, and the radio antennas are kept away from the motors to avoid interference.
+Figure~\ref{fig:physical} shows the layout. The hoverboard's hub motors are mounted on a rigid axle in the chassis, with a caster at the front. The battery and mainboard sit low to resist tipping, and the obstacle sensors sit low at the front to see low objects. The two \ac{UWB} anchors are spaced as far apart as the frame allows, since wider spacing gives a more accurate direction to the golfer. The \ac{GPS} antenna is high on the handle, and the radio antennas are kept away from the motors to avoid interference.
+
+\begin{figure}[!htbp]
+\setstretch{1}\centering
+\resizebox{0.72\linewidth}{!}{\input{figures/tikz-physical}}
+\caption{Physical layout, side elevation and plan view (not to scale). The tag and the handheld e-stop are carried off the cart.}
+\label{fig:physical}
+\end{figure}
 
 \CourseSubsection{Prototype Definitions}\label{sec:func-prototypes}
 
-The prototypes are P-01 drive base, P-02 tracking and following, P-03 safety layer, P-04 smart bag, P-05 distance display, and P-06 integrated \ac{ASCC}. Table~\ref{tab:prototype-ids} (Appendix~\ref{app:functional}) links each to its functions, hardware, and tests, and Table~\ref{tab:prototypes} gives its development stages.
+The prototypes are P-01 drive base, P-02 tracking and following, P-03 safety layer, P-04 smart bag, P-05 distance display, and P-06 integrated \ac{ASCC}. Table~\ref{tab:prototype-ids} (Appendix~\ref{app:functional}) links each to its functions, hardware, and tests, and Table~\ref{tab:prototypes} (Appendix~\ref{app:approach}) gives its development stages.

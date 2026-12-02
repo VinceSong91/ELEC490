@@ -10,9 +10,31 @@
 
 \CourseSubsection{Hazard Identification and Risk Assessment}\label{sec:risks-assessment}
 
-Hazards were identified and reduced using the process in ISO~12100~\cite{iso12100} and rated with the MIL-STD-882E risk matrix~\cite{milstd882e}, which scores severity from 1 (catastrophic) to 4 (negligible) and likelihood from A (frequent) to E (improbable). Table~\ref{tab:hazards} (Appendix~\ref{app:hazards}) lists each hazard, its cause, the standard that covers it, its size, and its rating before and after mitigation. The most serious is the cart moving without a valid command, for example after the Pi crashes. Most mitigations make a hazard less likely rather than less harmful, and the matrix rates a moderate-harm hazard as medium whether it is occasional or improbable, so most ratings stay medium. Technical and schedule risks are covered in Section~\ref{sec:approach-contingency}.
+Hazards were identified and reduced using the process in ISO~12100~\cite{iso12100} and rated with the MIL-STD-882E risk matrix~\cite{milstd882e}, which scores severity from 1 (catastrophic) to 4 (negligible) and likelihood from A (frequent) to E (improbable). Table~\ref{tab:hazards-key} lists each hazard, the standard that covers it, and its rating before and after mitigation. The most serious is the cart moving without a valid command, for example after the Pi crashes. Most mitigations make a hazard less likely rather than less harmful, and the matrix rates a moderate-harm hazard as medium whether it is occasional or improbable, so most ratings stay medium. Technical and schedule risks are covered in Section~\ref{sec:approach-contingency}.
 
 Speed sets the size of the motion hazards. By Eq.~\eqref{eq:stopping}, with a 0.3\,s reaction time and 2\,m/s$^2$ braking, the cart stops within 1.0\,m at 1.5\,m/s but needs 1.6\,m at 2\,m/s. This is why speed is capped at 1.5\,m/s and the cart keeps at least 1\,m from the golfer. The drive test (DRV-4) measures the actual braking on grass, and the speed cap is lowered if it falls short (C-9).
+
+\begin{table}[!htbp]
+\centering
+\caption{Hazard summary with MIL-STD-882E risk before and after mitigation. Table~\ref{tab:hazards} (Appendix~\ref{app:hazards}) gives causes and the size of each risk.}
+\label{tab:hazards-key}
+\footnotesize\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\linewidth}{@{}L{0.35in} Y L{1.65in} L{0.82in} L{0.82in}@{}}
+\rowcolor{MidGray}
+\TableHeader{ID} & \TableHeader{Hazard} & \TableHeader{Standard} & \TableHeader{Before} & \TableHeader{After} \\
+\midrule
+H-01 & Cart hits the golfer & ISO~13482, ISO~3691-4 & 3C Medium & 3E Medium \\
+H-02 & Cart hits an undetected obstacle & ISO~13482 & 3C Medium & 3D Medium \\
+H-03 & Cart moves without a valid command & ISO~13482 & 2C Serious & 3E Medium \\
+H-04 & E-stop fails or is too slow & ISO~13850, IEC~60204-1 & 2D Medium & 2E Medium \\
+H-05 & Cart rolls away or tips over & ISO~13482 & 3C Medium & 3D Medium \\
+H-06 & Fingers or straps caught in wheels & ISO~13857, ISO~13854 & 3D Medium & 4D Low \\
+H-07 & Battery fire, burn, or shock & UL~2272, IEC~62133-2 & 1E Medium & 1E Medium \\
+H-08 & Water reaches the electronics & IEC~60529 & 3D Medium & 3E Medium \\
+H-09 & Golfer's swing and the cart & USGA Equipment Rules & 3C Medium & 3E Medium \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \CourseSubsection{Risk Mitigation and Residual Risk}\label{sec:risks-mitigation}
 

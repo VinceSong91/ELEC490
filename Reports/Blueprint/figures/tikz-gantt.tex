@@ -1,0 +1,37 @@
+% Milestone Gantt chart. x = weeks after Fri 6 Nov 2026 (week 1 = 13 Nov).
+% Dates match Table tab:milestones; update both together.
+\begin{tikzpicture}[x=0.255in, y=0.19in, font=\scriptsize,
+  bar/.style={fill=SmithBlue!25, draw=SmithBlue, line width=0.4pt},
+  ms/.style={circle, fill=QueensBurgundy, inner sep=0pt, minimum size=4pt},
+  lbl/.style={font=\tiny, text=TextGray, inner sep=1pt}]
+% Snow season (grass tests unlikely)
+\fill[LightGray!60] (3.57,0.4) rectangle (16.43,-6.4);
+\node[lbl, anchor=south] at (10,-6.85) {Grass likely snow-covered (indoor testing)};
+% Months
+\foreach \a/\b/\m in {0/3.57/Nov, 3.57/8/Dec, 8/12.43/Jan, 12.43/16.43/Feb, 16.43/20/Mar} {
+  \draw[TextGray, line width=0.3pt] (\a,0.4) -- (\a,-6.4);
+  \node[font=\scriptsize\bfseries] at ({(\a+\b)/2},0.75) {\m};
+}
+\draw[TextGray, line width=0.3pt] (20,0.4) -- (20,-6.4);
+% Rows: y, label, bar start, bar end, milestones (week/name)
+\foreach \y/\t/\s/\e in {
+  -0.5/{P-01 Drive base (Jp)}/0/4,
+  -1.5/{P-03 Safety layer (Vince)}/0/15,
+  -2.5/{P-04 Smart bag (Connor)}/0/12,
+  -3.5/{P-05 Display (Connor)}/0/13,
+  -4.5/{P-02 Following (Jp)}/3/14,
+  -5.5/{P-06 Integration (All)}/12/19} {
+  \node[anchor=east, font=\scriptsize] at (-0.2,\y) {\t};
+  \draw[bar] (\s,\y-0.18) rectangle (\e,\y+0.18);
+}
+\foreach \x/\y/\n in {
+  1/-0.5/DRV-1, 2/-0.5/DRV-2, 3/-0.5/DRV-4, 4/-0.5/DRV-3,
+  3/-1.5/SAF-1, 5/-1.5/SAF-3, 11/-1.5/SAF-2, 15/-1.5/SAF-4,
+  3/-2.5/BAG-1, 5/-2.5/BAG-2, 12/-2.5/BAG-3,
+  3/-3.5/GPS-1, 10/-3.5/GPS-2, 13/-3.5/GPS-3,
+  5/-4.5/TRK-1, 10/-4.5/TRK-2, 12/-4.5/TRK-3, 14/-4.5/TRK-4,
+  14/-5.5/INT-1, 16/-5.5/INT-2, 18/-5.5/INT-3, 19/-5.5/INT-4} {
+  \node[ms] at (\x,\y) {};
+  \node[lbl, anchor=south] at (\x,\y+0.16) {\n};
+}
+\end{tikzpicture}
