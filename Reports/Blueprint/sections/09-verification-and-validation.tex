@@ -24,13 +24,13 @@
 
 \CourseSubsection{Verification Strategy and Traceability}\label{sec:vv-strategy}
 
-Each milestone is closed by the test with the same name (for example, \mbox{T-DRV-2} closes DRV-2), and each test carries out one or more of the verification objectives in Table~\ref{tab:app-verification}. The order of testing follows the hazards. The speed limits and kill switch are checked with the wheels off the ground before the cart drives, and the e-stop is checked before the first following trial, since the operator is then away from the cart. Every \emph{shall not} requirement is tested by deliberately causing the fault, such as switching off the tag, unplugging an obstacle sensor, or halting the Pi. Guards, fusing, and the enclosure are checked by inspection, and tipping by calculation~\cite[\S 5.3]{nasaHandbook}.
+Each milestone is closed by the test with the same name (for example, \mbox{T-DRV-2} closes DRV-2), and each test carries out one or more of the objectives in Table~\ref{tab:app-verification}. Testing follows the hazards: the speed limits and kill switch are checked with the wheels raised before the cart drives, and the e-stop is checked before the first following trial. Every \emph{shall not} requirement is tested by deliberately causing the fault, such as switching off the tag or halting the Pi. Guards, fusing, and the enclosure are checked by inspection, and tipping by calculation~\cite[\S 5.3]{nasaHandbook}.
 
-Stop functions must pass 30 of 30 trials. Zero failures in 30 shows, with 95\% confidence, that the failure rate is below 10\% ($0.9^{30} = 0.04$). A test campaign of this size cannot show more, which is why a safety operator stays present for all motion. Timing uses an oscilloscope on the bench and 240\,fps video in the field (about 4\,ms per frame), and speed comes from the motors' own sensors, checked against the video.
+Stop functions must pass 30 of 30 trials, which shows with 95\% confidence that the failure rate is below 10\% ($0.9^{30} = 0.04$). Because this cannot show more, a safety operator stays present for all motion. Timing uses an oscilloscope on the bench and 240\,fps video in the field (about 4\,ms per frame), and speed comes from the motors' own sensors, checked against the video.
 
 \CourseSubsection{Subsystem and Prototype Tests}\label{sec:vv-tests}
 
-Table~\ref{tab:tests-body} gives the tests that verify the critical stop functions, using the set-ups in Figure~\ref{fig:setups} (Appendix~\ref{app:tests}). Tables~\ref{tab:tests-key} and~\ref{tab:tests-appendix} in the same appendix give the rest, so that every prototype has its own tests.
+Table~\ref{tab:tests-body} gives the tests of the critical stop functions. Tables~\ref{tab:tests-key} and~\ref{tab:tests-appendix} (Appendix~\ref{app:tests}) give the rest, so that every prototype has its own tests.
 
 \begin{table}[!htbp]
 \centering
@@ -54,12 +54,12 @@ Table~\ref{tab:tests-body} gives the tests that verify the critical stop functio
 \end{tabularx}
 \end{table}
 
-The firmware's default settings do not suit this cart, so \mbox{T-DRV-2} tests the configured values. The default speed limit of 1000\,rpm~\cite{feruFoc} is about 8.6\,m/s on a 6.5\,in (165\,mm) hoverboard wheel, and the default command timeout is close to 1\,s, or 1.5\,m of travel at the speed cap. The drive test (\mbox{T-DRV-4}) also measures the braking and reaction time that set the obstacle stopping zone through Eq.~\eqref{eq:stopping}; if braking falls short of 2\,m/s$^2$, the speed cap is lowered (C-9).
+\mbox{T-DRV-2} tests the configured firmware limits because the defaults do not suit this cart. The default 1000\,rpm limit~\cite{feruFoc} is about 8.6\,m/s on a 6.5\,in (165\,mm) wheel, and the default command timeout of about 1\,s allows 1.5\,m of travel at the speed cap. \mbox{T-DRV-4} measures the braking and reaction time used in Eq.~\eqref{eq:stopping}; if braking falls short of 2\,m/s$^2$, the speed cap is lowered (C-9).
 
 \CourseSubsection{Experimental Test Setups}\label{sec:vv-setups}
 
-Figure~\ref{fig:setups} (Appendix~\ref{app:tests}) shows the set-ups for the safety and tracking tests. The stop lane uses soft objects only, and the bench set-up times each stage of a stop separately, so a late stop can be traced to the radio, the Pi, or the mainboard.
+Figure~\ref{fig:setups} (Appendix~\ref{app:tests}) shows the safety and tracking set-ups. The stop lane uses soft objects only, and the bench times each stage of a stop separately, so a late stop can be traced to the radio, the Pi, or the mainboard.
 
 \CourseSubsection{System Validation}\label{sec:vv-validation}
 
-The verification tests check the requirements; the final validation (\mbox{T-INT-4}) checks the stakeholder needs in real use~\cite[\S 5.4]{nasaHandbook}. A golfer plays a simulated three-shot hole on dry grass using only the cart and no phone, three times on one charge, with the safety operator present. Table~\ref{tab:validation} (Appendix~\ref{app:tests}) lists what is observed for each need. If snow prevents this, the test moves to a cleared lot and the difference is reported.
+The final validation (\mbox{T-INT-4}) checks the stakeholder needs in real use~\cite[\S 5.4]{nasaHandbook}. A golfer plays a simulated three-shot hole on dry grass using only the cart and no phone, three times on one charge, with the safety operator present. Table~\ref{tab:validation} (Appendix~\ref{app:tests}) lists what is observed for each need. If snow prevents this, the test moves to a cleared lot and the difference is reported.
