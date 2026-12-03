@@ -16,7 +16,7 @@ Stop functions require 30 successful trials out of 30, demonstrating a failure r
 
 \CourseSubsection{Subsystem and Prototype Tests}\label{sec:vv-tests}
 
-Table~\ref{tab:tests-body} summarizes critical safety tests. Remaining prototype tests appear in Tables~\ref{tab:tests-key} and~\ref{tab:tests-appendix} (Appendix~\ref{app:tests}).
+Table~\ref{tab:tests-body} summarizes critical safety tests; Tables~\ref{tab:tests-key} and~\ref{tab:tests-appendix} (Appendix~\ref{app:tests}) give the rest.
 
 \begin{table}[!htbp]
 \centering
@@ -69,11 +69,18 @@ No movement toward golfer while club is absent, 30/30; following resumes only af
 \end{tabularx}
 \end{table}
 
-\mbox{T-DRV-2} verifies configured firmware limits: the default 1000\,rpm limit~\cite{feruFoc} corresponds to 8.6\,m/s on 165\,mm wheels, while the default 1\,s timeout permits 1.5\,m of travel at the speed cap. \mbox{T-DRV-4} validates Eq.~\eqref{eq:stopping}; insufficient braking requires a reduced speed cap (C-9).
+\mbox{T-DRV-2} verifies firmware limits: the default 1000\,rpm limit~\cite{feruFoc} corresponds to 8.6\,m/s on 165\,mm wheels, while the default 1\,s timeout permits 1.5\,m of travel at the speed cap. \mbox{T-DRV-4} validates Eq.~\eqref{eq:stopping}; insufficient braking requires a lower speed cap (C-9).
 
 \CourseSubsection{Experimental Test Setups}\label{sec:vv-setups}
 
-Figure~\ref{fig:setups} (Appendix~\ref{app:tests}) shows the safety and tracking setups. Motion tests use soft obstacles, while bench tests isolate radio, Pi, and mainboard stopping delays.
+Figure~\ref{fig:setups} shows the safety and tracking setups. Motion tests use soft obstacles, while bench tests isolate radio, Pi, and mainboard stopping delays.
+
+\begin{figure}[!htbp]
+\setstretch{1}\centering
+\input{figures/tikz-testsetups}
+\caption{Experimental set-ups: (a) stop lane, (b) e-stop timing bench, (c) tracking grid.}
+\label{fig:setups}
+\end{figure}
 
 \CourseSubsection{System Validation}\label{sec:vv-validation}
 

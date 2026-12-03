@@ -638,14 +638,7 @@ C-10 & E-stop slower than 100\,ms (MC-07), or link drops (SAF-3) & Dedicated ind
 
 \CourseSection{Detailed Test Plan}\label{app:tests}
 
-Figure~\ref{fig:setups} shows the set-ups for Table~\ref{tab:tests-body} and the tests below. Table~\ref{tab:tests-key} gives the remaining key tests for each prototype, and Table~\ref{tab:tests-appendix} gives the interface, proof-of-concept, and hazard-mitigation tests they rely on. Values without their own requirement come from the proposal's targets (13\,m tracking range, 0.3\,m range tolerance, 20\,m e-stop range, 5\,in display) or from the stopping distance in Eq.~\eqref{eq:stopping}. The 15$^\circ$ bearing limit is the error expected from two anchors 0.5\,m apart (Table~\ref{tab:design-decisions}), the 5\,s club-event delay is shorter than the time a golfer takes to set up for a shot, and the 20\,m missing-club alert is reached in about 15\,s at walking pace, before the next shot. Table~\ref{tab:validation} gives the validation in Section~\ref{sec:vv-validation}.
-
-\begin{figure}[H]
-\setstretch{1}\centering
-\input{figures/tikz-testsetups}
-\caption{Experimental set-ups: (a) stop lane, (b) e-stop timing bench, (c) tracking grid.}
-\label{fig:setups}
-\end{figure}
+Figure~\ref{fig:setups} (Section~\ref{sec:vv-setups}) shows the set-ups for Table~\ref{tab:tests-body} and the tests below. Table~\ref{tab:tests-key} gives the remaining key tests for each prototype, and Table~\ref{tab:tests-appendix} gives the interface, proof-of-concept, and hazard-mitigation tests they rely on. Values without their own requirement come from the proposal's targets (13\,m tracking range, 0.3\,m range tolerance, 20\,m e-stop range, 5\,in display) or from the stopping distance in Eq.~\eqref{eq:stopping}. The 15$^\circ$ bearing limit is the error expected from two anchors 0.5\,m apart (Table~\ref{tab:design-decisions}), the 5\,s club-event delay is shorter than the time a golfer takes to set up for a shot, and the 20\,m missing-club alert is reached in about 15\,s at walking pace, before the next shot. Table~\ref{tab:validation} gives the validation in Section~\ref{sec:vv-validation}.
 
 \begin{table}[H]
 \setstretch{1}\centering
