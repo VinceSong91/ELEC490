@@ -15,25 +15,24 @@
 
 \CourseSubsection{Development Strategy}\label{sec:approach-strategy}
 
-Each subsystem is built and tested as its own prototype before joining the integrated cart (Figure~\ref{fig:gantt}; stages in Table~\ref{tab:prototypes}, Appendix~\ref{app:approach}). The drive base (P-01), safety layer (P-03), and following (P-02) are built in that order, so the e-stop works before the first following test. The smart bag (P-04) and display (P-05) need no motion and are developed in parallel on the bench. The riskiest items (flashing the mainboard, reading tags near metal shafts, and \acs{UWB} range and bearing) are tested first, in November~\cite[\S 6.4]{nasaHandbook}. Jp leads the drive base and following, Connor the bag and display, and Vince the safety layer, power, and wiring; integration is shared.
-
+Subsystems are independently prototyped and tested before integration (Figure~\ref{fig:gantt}; Table~\ref{tab:prototypes}, Appendix~\ref{app:approach}). The drive base (P-01), safety layer (P-03), and following (P-02) are developed sequentially to ensure the e-stop works before following tests. The smart bag (P-04) and display (P-05) are developed in parallel. High-risk tasks---mainboard flashing, RFID reads near metal, and \acs{UWB} range and bearing---are tested first in November~\cite[\S 6.4]{nasaHandbook}. Jp leads driving and following, Connor the bag and display, and Vince safety, power, and wiring; integration is shared.
 
 \CourseSubsection{Milestones and Integration}\label{sec:approach-milestones}
 
-Each prototype stage ends in a milestone that is complete when its test passes. Figure~\ref{fig:gantt} shows the schedule, and Table~\ref{tab:milestones} (Appendix~\ref{app:approach}) gives each milestone's dependencies and test. Because Kingston grass is likely under snow from December to March, the grass driving test (DRV-4) runs on 27~November, and following and integration move indoors until March. Two weeks of slack precede field testing, and one precedes the demonstration.
+Milestones are complete when their verification tests pass. Figure~\ref{fig:gantt} shows the schedule, with dependencies and tests in Table~\ref{tab:milestones} (Appendix~\ref{app:approach}). Due to Kingston's winter conditions, grass driving tests (DRV-4) occur on 27~November, with following and integration indoors until March. Two weeks of slack precede field testing and one precedes the demonstration.
 
-Integration is staged so the cart can always be stopped before anything is added: drive, safety, and following first; then the bag and display on the stationary cart, with power, wiring, and radio-interference compatibility checks; then the full system indoors, and finally in the field. Stretch goals (Table~\ref{tab:stretch}) start only after the milestones they depend on have passed.
+Integration proceeds through driving, safety, and following, followed by stationary bag and display installation with power, wiring, and radio-interference checks. Full-system testing occurs indoors before field testing. Stretch goals (Table~\ref{tab:stretch}) begin only after their prerequisite milestones pass.
 
 \begin{figure}[!htbp]
 \centering
 \input{figures/tikz-gantt}
-\caption{\acs{MVP} milestone schedule, November 2026 to March 2027. Dots mark milestone due dates (Fridays); leads are in brackets.}
+\caption{\acs{MVP} milestone schedule, November 2026 to March 2027. Dots indicate Friday deadlines; leads are in brackets.}
 \label{fig:gantt}
 \end{figure}
 
 \CourseSubsection{Contingency Plans}\label{sec:approach-contingency}
 
-Table~\ref{tab:contingencies-key} gives the three contingencies most likely to move the schedule; their tests are due in November, leaving time to react. Table~\ref{tab:contingencies} (Appendix~\ref{app:approach}) lists all ten.
+Table~\ref{tab:contingencies-key} summarizes the three main schedule risks, with November tests allowing time for corrective action. All ten contingencies appear in Table~\ref{tab:contingencies} (Appendix~\ref{app:approach}).
 
 \begin{table}[!htbp]
 \centering
@@ -44,11 +43,11 @@ Table~\ref{tab:contingencies-key} gives the three contingencies most likely to m
 \rowcolor{MidGray}
 \TableHeader{ID} & \TableHeader{Trigger} & \TableHeader{Change to the system or plan} & \TableHeader{Milestones} \\
 \midrule
-C-1 & Mainboard unsupported or flashing fails~\cite{feruFoc} & Community firmware fork, or a used hoverboard with a supported mainboard & DRV-1 up to 2 weeks late \\
+C-1 & Unsupported mainboard or failed flashing~\cite{feruFoc} & Community firmware fork or supported used hoverboard & DRV-1 up to 2 weeks late \\
 \addlinespace[2pt]
-C-2 & Under 90\% of clubs read near metal shafts~\cite{dobkin2005rfid} & On-metal tags with one antenna per slot; last resort, per-slot presence sensing (loses club identity) & BAG-2 up to 2 weeks late \\
+C-2 & Under 90\% club reads near metal shafts~\cite{dobkin2005rfid} & On-metal tags and per-slot antennas; fallback to presence sensing (loses club identity) & BAG-2 up to 2 weeks late \\
 \addlinespace[2pt]
-C-6 & Snow before DRV-4, INT-3, or INT-4 & Grass tests in November; INT-3 and INT-4 on a cleared lot, reported as a deviation & DRV-4, INT-3, INT-4 \\
+C-6 & Snow before DRV-4, INT-3, or INT-4 & November grass tests; INT-3 and INT-4 on a cleared lot, documented as a deviation & DRV-4, INT-3, INT-4 \\
 \bottomrule
 \end{tabularx}
 \end{table}

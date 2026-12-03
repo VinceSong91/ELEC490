@@ -3,27 +3,25 @@
 
 \CourseSubsection{Motivation and Problem}
 
-Golfers who walk the course must carry their bag or push a cart, and low-handicap golfers rate carrying the bag as the hardest option~\cite{kasper2023golf}. Electric and follow-me carts reduce this effort~\cite{kasper2023golf} but do not track clubs, and a club left beside a green is easily lost. Club trackers rely on a phone, can miss shots~\cite{hall2025golfGps}, and do not carry the bag.
+Carrying golf equipment is more physically demanding than using a cart~\cite{kasper2023golf}. Electric and follow-me carts reduce effort but lack club tracking, while existing club trackers require phones and may miss shots~\cite{hall2025golfGps}.
 
 \CourseSubsection{Project Objectives}
 
-The \ac{ASCC} is a motorized golf cart that follows the golfer, keeps track of the clubs in the bag, and shows the distance to the green, all without a phone. It follows a small \ac{UWB} radio tag carried by the golfer instead of using a camera~\cite{islam2019personFollowing}, so it cannot mistake another person for the golfer. Obstacle sensors and a handheld emergency stop (e-stop) stop the cart when needed.
-
-Each club carries a \ac{RFID} tag, and a reader in the bag, called the smart bag, notices when a club is removed and warns the golfer if the cart moves on without it. Until the club is returned, the club-out interlock blocks the cart from moving toward the golfer, who may be about to swing.
+The \ac{ASCC} combines autonomous following, club tracking, and distance-to-green information without a phone. A wearable \ac{UWB} tag enables golfer tracking without cameras~\cite{islam2019personFollowing}, while obstacle sensors and a handheld emergency stop (e-stop) provide safety controls. The smart bag uses \ac{RFID} to detect missing clubs and alert the golfer. A club-out interlock prevents movement toward the golfer until the club is returned.
 
 \CourseSubsection{Project Scope}
 
-The \ac{MVP} covers driving, golfer following, obstacle and emergency stopping, club tracking, and the distance display. Shot tracking, club recommendations, and voice control are stretch goals because they depend on these core functions. The deliverable is one cart, tested on dry, flat grass with one golfer and one bag. It is not intended for crowded areas, public roads, or rough terrain.
+The \ac{MVP} includes driving, following, obstacle detection, emergency stopping, club tracking, and distance display. Stretch goals include shot tracking, club recommendations, and voice control. Testing is limited to one cart, golfer, and bag on dry, flat grass, excluding crowds, public roads, and rough terrain.
 
 \CourseSubsection{System Overview and Operating Scenario}
 
-Figure~\ref{fig:ascc-system-overview} shows the subsystems, coordinated by a Raspberry Pi, and how they interact with the golfer and the course. The golfer clips on the tag and walks the hole while the cart follows 1 to 3\,m behind, stopping when the golfer stops to hit. During testing, a safety operator walks nearby holding the e-stop.
+Figure~\ref{fig:ascc-system-overview} shows the Raspberry Pi-coordinated subsystems. The cart follows the tagged golfer at 1--3\,m and stops when the golfer stops. A safety operator holds the e-stop during testing.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[
         width=0.85\linewidth,
-        height=0.2\textheight,
+        height=0.18\textheight,
         keepaspectratio
     ]{figures/System Diagram.png}
     \caption{ASCC system overview and external interactions.}
@@ -32,4 +30,4 @@ Figure~\ref{fig:ascc-system-overview} shows the subsystems, coordinated by a Ras
 
 \CourseSubsection{Design Constraints}
 
-The project must stay within the CAD \$600 budget and be finished for the March 2027 demonstration. To save cost, the cart reuses an owned Raspberry Pi, ultrasonic sensors, and golf push cart, and takes its drive from a used hoverboard. Snow in Kingston limits outdoor testing on grass to November and March.
+The project has a CAD \$600 budget and a March 2027 demonstration deadline. Existing Raspberry Pi, ultrasonic sensors, push cart, and used hoverboard drivetrain reduce costs. Kingston's winter limits outdoor grass testing to November and March.
